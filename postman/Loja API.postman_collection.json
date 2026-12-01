@@ -80,6 +80,39 @@
             },
             "url": "{{baseUrl}}/api/auth/registro"
           }
+        },
+        {
+          "name": "Login COMUM",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"novo.cliente@loja.com\",\n  \"senha\": \"Cliente123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
         }
       ]
     },
@@ -105,7 +138,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Papelaria\",\n  \"descricao\": \"Materiais de papelaria\"\n}",
+              "raw": "{\n  \"nome\": \"Escritorio\",\n  \"descricao\": \"Materiais para escritorio\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
